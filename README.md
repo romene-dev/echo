@@ -38,6 +38,8 @@ Want Echo to pull straight from Slack, Notion or Google Docs? [Vote for the one 
 
 ## How well it works
 
+See it on a real screen: [a Dieter Rams echo reviews a settings screen, before and after](docs/examples/rams-settings-review.md).
+
 Same echoes, same tasks, judged blind (1 to 5) against an earlier version of the skill:
 
 | Segment | Measure | Before | Echo 1.0 |
