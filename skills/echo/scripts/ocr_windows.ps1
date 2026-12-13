@@ -66,8 +66,9 @@ foreach ($line in $result.Lines) {
         if (($r.X + $r.Width) -gt $x2) { $x2 = $r.X + $r.Width }
         if (($r.Y + $r.Height) -gt $y2) { $y2 = $r.Y + $r.Height }
     }
+    # Match macOS Vision (ocr_macos.m): normalized [x, y, width, height] with the origin at the bottom-left.
     $box = if ($line.Words.Count -gt 0) {
-        @([Math]::Round($x1 / $w, 6), [Math]::Round($y1 / $h, 6), [Math]::Round(($x2 - $x1) / $w, 6), [Math]::Round(($y2 - $y1) / $h, 6))
+        @([Math]::Round($x1 / $w, 6), [Math]::Round(1 - ($y2 / $h), 6), [Math]::Round(($x2 - $x1) / $w, 6), [Math]::Round(($y2 - $y1) / $h, 6))
     } else {
         @(0.0, 0.0, 0.0, 0.0)
     }

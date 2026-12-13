@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -150,5 +151,15 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(r['visual_analysis'],'ocr_text_only')
         joined=' '.join(s['text'] for s in r['segments'])
         self.assertIn('Review the results before scaling',joined)
+    def test_windows_ocr_bounding_box_origin_is_bottom_left(self):
+        if sys.platform!='win32' or not m.capabilities()['image_ocr_candidate']:self.skipTest('Windows OCR unavailable')
+        if m.shutil.which('tesseract'):self.skipTest('tesseract would take precedence')
+        rows,method=m.ocr(FIX/'note.png')
+        if method!='windows_ocr_local_ocr':self.skipTest('Windows OCR not used')
+        x,y,w,h=rows[0]['bounding_box']
+        # note.png has its text in the upper part of the image. With a bottom-left origin (as macOS Vision reports),
+        # the box therefore sits in the upper half of the normalized space: y + height is close to 1, not close to 0.
+        self.assertTrue(all(0<=v<=1 for v in (x,y,w,h)))
+        self.assertGreater(y,0.5);self.assertGreater(y+h,0.7)
 
 if __name__=='__main__':unittest.main()
