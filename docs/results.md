@@ -19,17 +19,20 @@ The earlier draft ended answers with coaching questions ("What problem are you w
 
 ## Code review: a programmer's echo reviews a Python file
 
-The file had six planted problems: an unused factory, an unbounded global cache, a stale timestamp returned from that cache, a crash on empty input, wrong averages for missing fields, and a crash on non-numeric fields. The echo was then asked to rewrite the function and plan a performance fix for an 8-second dashboard.
+The file has five real problems: an unused factory, an unbounded global cache, a stale timestamp returned from that cache, wrong averages for missing fields, and a crash on non-numeric fields. The echo was then asked to rewrite the function and plan a performance fix for an 8-second dashboard.
 
 | | Earlier draft | Echo 1.0 |
 | --- | --- | --- |
-| Planted problems caught | 6 of 6 | 6 of 6 |
+| Real problems caught | 5 of 5 | 5 of 5 |
+| Incorrect findings | **0** | 1 |
 | Usefulness (specific, actionable, correct) | 5 | 5 |
 | Grounding in the person's principles | 5 | 5 |
 | Voice fidelity | **5** | 4 |
 | Clean experience (no disclaimers in the way, clean endings) | 3 | **5** |
 
-Both found every problem. Echo 1.0 adds line numbers, a "fix this one thing first" priority, and a measure-first quarter plan; the earlier draft's prose sounded slightly more like the person.
+Both found every real problem. Echo 1.0 also said empty input crashes, which it does not. We first counted that as a sixth problem and corrected it on 30 December 2026 after running the file; the judge's scores are from before the correction. [Run the example yourself](examples/carmack-code-review/README.md).
+
+Echo 1.0 adds line numbers, a "fix this one thing first" priority, and a measure-first quarter plan; the earlier draft's prose sounded slightly more like the person.
 
 ## Product design: a designer's echo critiques a settings screen
 

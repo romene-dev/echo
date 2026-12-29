@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Reproducible example.** `docs/examples/carmack-code-review/` has the input file, the steps and a script that checks the findings.
+- **Correction.** The code review test listed a crash on empty input that does not happen. The results page and the demo now match what the file really does.
 - **Codex plugin manifest.** `.codex-plugin/plugin.json` so Echo can be listed and installed as a Codex plugin, plus a square icon and a short privacy note.
 - **Private people in the README.** Make an echo of your tech lead or mentor from files you supply; vote for Slack, Notion or Google Docs importers in issue #3.
 - **Windows support** (thanks @MOHILMANDAPE15): UTF-8 file handling, portable paths, and CI on Windows.
